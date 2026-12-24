@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { clearSession } from "@/features/auth/api/auth.api";
+import { clearSession } from "@/features/auth/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { getCurrentUser } from '@/features/users/api/users.api';
 import { useAuthStore } from '@/features/auth/store/auth.store';
