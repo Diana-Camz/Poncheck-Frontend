@@ -38,7 +38,7 @@ export default function Sales() {
             <DropdownMenuTrigger asChild className="">
               <button type="button" aria-label="Seleccionar fecha" className="flex flex-col-reverse gap-2 items-end cursor-pointer">
                 {!selectedRange && (
-                  <span className="text-xs text-muted-foreground">seleccionar fecha</span>
+                  <span className="text-xs pt-0.5 text-muted-foreground hover:text-foreground/80 hover:underline hover:cursor-pointer">seleccionar fecha</span>
                 )}
               <CalendarIcon className="size-11 cursor-pointer rounded-lg border border-secondary bg-card p-2 text-foreground shadow-sm hover:shadow-md transition-colors" />
               </button>
@@ -64,7 +64,7 @@ export default function Sales() {
           {selectedRange && (
             <button
               type="button"
-              className="text-xs text-muted-foreground cursor-pointer"
+              className="text-xs pt-0.5 text-muted-foreground hover:text-foreground/80 hover:underline hover:cursor-pointer"
               onClick={() => setSelectedRange(undefined)}
             >
               volver al dia de hoy

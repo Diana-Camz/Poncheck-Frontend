@@ -26,8 +26,6 @@ export function Navbar() {
                     </Link>
                 </div>
                 <div className="flex min-w-0 items-center gap-4">
-
-
                     <div className="flex min-w-0 items-center gap-3 border-r border-border pr-4">
                         <div className="flex min-w-0 flex-col items-end leading-tight">
                             <span className="max-w-48 truncate text-base font-semibold text-foreground">

@@ -19,8 +19,8 @@ export function Header() {
                         </span>
                     </Link>
                 </div>
-                <div className="lg:w-1/5 flex items-center justify-between ">
-                    <span className="flex max-w-64 items-center gap-1.5 truncate text-sm md:text-[1rem] font-medium capitalize text-muted-foreground">
+                <div className="lg:w-1/3 flex items-center justify-end">
+                    <span className="flex max-w-85 items-center gap-3 truncate text-sm md:text-[1rem] font-medium capitalize text-muted-foreground">
                         <CalendarDays className="size-4 shrink-0 text-brown" />
                         {formattedDate}
                     </span>
