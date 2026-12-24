@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createSale, editSale, deleteSale, getSaleByDateRange, getSalesByStatus, getSalesByStatusAndDateRange } from "../api/sales.api";
+import { createSale, editSale, deleteSale, getSalesByStatusAndDateRange, getSalesByStatus, getSalesByStatusAndUser } from "../api/sales.api";
 import { toast } from "sonner";
 import { AxiosError } from "axios";
 import { BackendError } from "@/features/types";
@@ -13,13 +13,20 @@ export function useSalesByStatus(status: SaleStatus) {
     });
 };
 
-export function useSalesByDateRange(start: string, end: string) {
+export function useSalesByStatusAndUSer(status: SaleStatus, userId: string) {
     return useQuery({
-        queryKey: ["sales", "date-range", start, end],
-        queryFn: () => getSaleByDateRange(start, end),
-        select: (sales) => sales.filter((sale) => !sale.cancelled),
+        queryKey: ["sales", "status", status, "user", userId],
+        queryFn: () => getSalesByStatusAndUser(status, userId),
     });
-}
+};
+
+// export function useSalesByDateRange(start: string, end: string) {
+//     return useQuery({
+//         queryKey: ["sales", "date-range", start, end],
+//         queryFn: () => getSaleByDateRange(start, end),
+//         select: (sales) => sales.filter((sale) => !sale.cancelled),
+//     });
+// }
 
 export function useSalesByStatusAndDateRange(status: SaleStatus, start: string, end: string) {
     return useQuery({
@@ -33,7 +40,7 @@ export function useCreateSale() {
     const clearCart = useCartStore(state => state.clearCart);
     const setDescription = useCartStore(state => state.setDescription);
     const errorMessages: Record<string, string> = {
-        CASH_REGISTER_CLOSED: "La caja está cerrada",
+        CASH_REGISTER_NOT_OPEN: "La caja está cerrada",
         INSUFFICIENT_STOCK: "No hay stock suficiente",
         SALE_ITEMS_REQUIRED: "La venta debe tener al menos 1 producto",
         PRODUCT_NOT_FOUND: "Producto no encontrado",
@@ -45,6 +52,7 @@ export function useCreateSale() {
         onSuccess: () => {
             toast.success("Venta realizada correctamente", { position: "top-center" });
             queryClient.invalidateQueries({ queryKey: ["sales"] });
+            queryClient.invalidateQueries({ queryKey: ["cash-register"] });
             clearCart();
             setDescription("");
         },

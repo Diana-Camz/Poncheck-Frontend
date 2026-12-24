@@ -1,9 +1,10 @@
-import { format, parse } from "date-fns";
+import { format, parse, isValid, parseISO } from "date-fns";
 import { es } from "date-fns/locale";
 
-export function formatCalendarDate(dateString: string) {
-  const date = parse(dateString, "yyyy-MM-dd", new Date());
-
+export function formatCalendarDate(dateString: string | null | undefined) {
+  if (!dateString) return "Fecha no disponible";
+  const date = parseISO(dateString);
+  if (!isValid(date)) return "Fecha inválida";
   return format(date, "PPPP", { locale: es });
 }
 

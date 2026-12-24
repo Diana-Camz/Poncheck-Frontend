@@ -1,5 +1,6 @@
 import { UserSaleResponse } from "@/features/users/types/users.types";
 import { Product, ProductSaleResponse } from "../../products/types/products.types";
+import { CashRegisterResponse } from "@/features/cash-register/types/cash-register.types";
 
 export interface CartState {
   cart: CartItem[];
@@ -13,7 +14,7 @@ export interface CartState {
   clearCart: () => void;
 }
 
-export type PaymentMethod = "CASH" | "TRANSFER" | "CARD";
+export type PaymentMethod = "CASH" | "TRANSFER" | "CARD" | "NONE";
 export type SaleStatus = "PENDING" | "COMPLETED" | "CANCELLED" | "REFUNDED";
 
 export interface CartItem extends Product {
@@ -45,7 +46,8 @@ export type EditSaleRequestDTO = {
 };
 
 export type SaleResponse = {
-  id: number,
+  id: string,
+  cashRegister: CashRegisterResponse,
   total: number,
   paymentMethod: PaymentMethod,
   date: Date,

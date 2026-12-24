@@ -54,7 +54,7 @@ export default function ProductStockCard({
     }
 
     const handleToggleActive = () => {
-        console.log(product.active)
+        //console.log(product.active)
     }
 
     const getStockStatus = (stock: number) => {
